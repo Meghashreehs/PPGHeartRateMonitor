@@ -10,8 +10,23 @@ import com.facebook.react.defaults.DefaultNewArchitectureEntryPoint.load
 import com.facebook.react.defaults.DefaultReactHost.getDefaultReactHost
 import com.facebook.react.defaults.DefaultReactNativeHost
 import com.facebook.soloader.SoLoader
+import com.mrousavy.camera.frameprocessors.FrameProcessorPluginRegistry
+import com.ppgheartratemonitor.HeartRateFrameProcessorPlugin
+import android.util.Log
 
 class MainApplication : Application(), ReactApplication {
+
+  companion object {
+    init {
+        FrameProcessorPluginRegistry.addFrameProcessorPlugin("getHeartRate") {proxy, options -> 
+        val context = proxy.context
+        HeartRateFrameProcessorPlugin(context) 
+        }
+
+        Log.d("HeartRatePlugin", "HeartRateFrameProcessorPlugin registered")
+
+    }
+  }
 
   override val reactNativeHost: ReactNativeHost =
       object : DefaultReactNativeHost(this) {
